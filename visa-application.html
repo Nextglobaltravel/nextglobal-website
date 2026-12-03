@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b35">
+<title>Visa Application | NextGlobal</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f6fa;
+color:#071b35;
+}
+header{
+background:#071b35;
+color:white;
+padding:20px;
+text-align:center;
+border-bottom:4px solid #e7b84b;
+}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#e7b84b}
+.container{
+max-width:650px;
+margin:35px auto;
+padding:20px;
+}
+.form-card{
+background:white;
+padding:28px;
+border-radius:16px;
+box-shadow:0 5px 25px rgba(0,0,0,.08);
+}
+h1{text-align:center;font-size:27px}
+.subtitle{
+text-align:center;
+color:#68758a;
+line-height:1.6;
+margin-bottom:28px;
+}
+label{
+display:block;
+font-weight:bold;
+margin:17px 0 8px;
+}
+input{
+width:100%;
+padding:14px;
+border:1px solid #ccd3df;
+border-radius:9px;
+font-size:16px;
+background:white;
+}
+button{
+width:100%;
+padding:16px;
+margin-top:25px;
+background:#071b35;
+color:white;
+border:0;
+border-radius:10px;
+font-size:17px;
+font-weight:bold;
+}
+button:active{background:#163c64}
+.note{
+font-size:13px;
+color:#68758a;
+line-height:1.6;
+margin-top:18px;
+}
+footer{
+text-align:center;
+padding:25px;
+color:#68758a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">NG <span>NextGlobal</span></div>
+<p>Visa Application Form</p>
+</header>
+
+<div class="container">
+<div class="form-card">
+
+<h1>Visa Application</h1>
+
+<p class="subtitle">
+Complete the form below.
+Our team will contact you regarding your visa application.
+</p>
+
+<form id="visaForm">
+
+<label>Applicant Full Name *</label>
+<input id="name" type="text" placeholder="Enter your full name" required>
+
+<label>WhatsApp Number *</label>
+<input id="phone" type="tel" placeholder="+971..." required>
+
+<label>Nationality *</label>
+<input id="nationality" type="text" placeholder="Enter nationality" required>
+
+<label>Passport Expiry Date *</label>
+<input id="expiry" type="date" required>
+
+<label>Destination Country *</label>
+<input id="destination" type="text" placeholder="Which country?" required>
+
+<label>Intended Travel Date *</label>
+<input id="travel" type="date" required>
+
+<button type="submit">Submit Application via WhatsApp</button>
+
+</form>
+
+<p class="note">
+By submitting, you agree to contact NextGlobal regarding your enquiry.
+Please do not send passport copies, passport numbers, or other sensitive documents through this initial form.
+Visa approval is subject to the relevant authorities.
+</p>
+
+</div>
+</div>
+
+<footer>
+© 2026 NextGlobal. All rights reserved.
+</footer>
+
+<script>
+document.getElementById("visaForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const nationality=document.getElementById("nationality").value.trim();
+const expiry=document.getElementById("expiry").value;
+const destination=document.getElementById("destination").value.trim();
+const travel=document.getElementById("travel").value;
+
+const message=
+"Hello NextGlobal, I would like to apply for a visa.\n\n"+
+"Applicant: "+name+"\n"+
+"WhatsApp: "+phone+"\n"+
+"Nationality: "+nationality+"\n"+
+"Passport Expiry: "+expiry+"\n"+
+"Destination: "+destination+"\n"+
+"Travel Date: "+travel;
+
+const url="https://wa.me/971561815304?text="+encodeURIComponent(message);
+
+window.open(url,"_blank");
+});
+</script>
+
+</body>
+</html>
